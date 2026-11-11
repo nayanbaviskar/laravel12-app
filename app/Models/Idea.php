@@ -5,6 +5,7 @@ namespace App\Models;
 use App\IdeaStatus;
 use Database\Factories\IdeaFactory;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -47,5 +48,10 @@ class Idea extends Model
                 $status->value => $counts->get($status->value, 0),
             ])
             ->put('all', $user->ideas()->count());
+    }
+
+    public function formattedDescription(): Attribute
+    {
+        return Attribute::get(fn ($value, $attributes) => str($attributes['description'])->markdown());
     }
 }

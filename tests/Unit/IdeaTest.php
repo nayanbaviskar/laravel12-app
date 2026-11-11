@@ -13,3 +13,8 @@ test('it should have steps', function (): void {
     $idea->steps()->create(['description' => 'Do something']);
     expect($idea->fresh()->steps)->toHaveCount(1);
 });
+
+test('the description to be formatted', function (): void {
+    $idea = new Idea(['description' => 'Hello *world*']);
+    expect($idea->formattedDescription)->toEqual("<p>Hello <em>world</em></p>\n");
+});

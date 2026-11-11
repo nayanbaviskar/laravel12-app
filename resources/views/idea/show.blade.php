@@ -40,8 +40,8 @@
             </div>
 
             @if($idea->description)
-                <div class="card-content">
-                    {{ $idea->description }}
+                <div class="card-content prose">
+                    {!! $idea->formattedDescription !!}
                 </div>
             @endif
             <!-- steps goes from here -->

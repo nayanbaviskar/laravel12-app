@@ -4,10 +4,10 @@ use App\Models\User;
 use App\Notifications\EmailChanged;
 use Illuminate\Support\Facades\Notification;
 
-it('requires authentication', function () {
+it('requires authentication', function (): void {
     $this->get(route('profile.edit'))->assertRedirect('/login');
 });
-it('edits the profile', function () {
+it('edits the profile', function (): void {
     $user = User::factory()->create();
     $newEmail = fake()->unique()->safeEmail();
     $this->actingAs($user);
@@ -25,7 +25,7 @@ it('edits the profile', function () {
     ]);
 });
 
-it('notifies the user on mail', function () {
+it('notifies the user on mail', function (): void {
     $user = User::factory()->create();
     $originalEmail = $user->email;
     $newEmail = fake()->unique()->safeEmail();
