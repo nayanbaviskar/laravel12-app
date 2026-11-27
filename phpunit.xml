@@ -29,7 +29,7 @@
         <env name="DB_DATABASE" value="laravel12_db"/>
         <env name="DB_USERNAME" value="laravel_user"/>
         <env name="DB_PASSWORD" value="admin123"/>
-        <env name="DB_URL" value=""/>
+        <env name="DB_SCHEMA" value="testing"/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
